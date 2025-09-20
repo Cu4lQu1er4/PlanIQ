@@ -7,6 +7,7 @@ import '../dashboard/dashboard_screen.dart';
 import '../auth/login_screen.dart';
 import 'package:plantiq/widgets/theme_logo.dart';
 import 'package:plantiq/main.dart';
+import 'package:plantiq/generated/l10n.dart';
 
 class SimpleHoverButton extends StatefulWidget {
   final VoidCallback onTap;
@@ -100,6 +101,7 @@ class _MailResetScreen extends State<MailResetScreen> {
   }
 
   void _submitForm() async {
+    final localizations = AppLocalizations.of(context);
     if (_formKey.currentState!.validate()) {
       setState(() {
         _isLoading = true;
@@ -119,8 +121,8 @@ class _MailResetScreen extends State<MailResetScreen> {
         // Mostrar error al usuario
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Error enviando correo, intenta de nuevo'),
+          SnackBar(
+            content: Text(localizations.resetError),
           ),
         );
       }
@@ -130,6 +132,8 @@ class _MailResetScreen extends State<MailResetScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: colors.surface,
       body: SafeArea(
@@ -161,7 +165,7 @@ class _MailResetScreen extends State<MailResetScreen> {
                     ),
                     const SizedBox(height: 25),
                     Text(
-                      'Restablecer contraseña',
+                      localizations.resetPasswordTitle,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 25),
@@ -174,15 +178,15 @@ class _MailResetScreen extends State<MailResetScreen> {
                             controller: _emailController,
                             style: TextStyle(color: colors.tertiary),
                             decoration: InputDecoration(
-                              labelText: 'Correo electrónico',
+                              labelText: localizations.emailLabelRes,
                               prefixIcon: const Icon(Icons.email),
                             ),
                             validator: (value) {
                               if (value == null || value.isEmpty) {
-                                return 'Por favor ingresa tu correo';
+                                return localizations.emailRequired;
                               }
                               if (!value.contains('@')) {
-                                return 'Correo inválido';
+                                return localizations.emailInvalid;
                               }
                               return null;
                             },
@@ -210,10 +214,8 @@ class _MailResetScreen extends State<MailResetScreen> {
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Text(
-                                        'Enviar Correo',
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.bodyMedium,
+                                        localizations.sendEmail,
+                                        style: Theme.of(context).textTheme.bodyMedium,
                                       ),
                                     ),
                                   ),
@@ -224,8 +226,8 @@ class _MailResetScreen extends State<MailResetScreen> {
                               text: TextSpan(
                                 style: Theme.of(context).textTheme.bodyLarge,
                                 children: [
-                                  const TextSpan(
-                                    text: 'Si no te has inscrito regístrate ',
+                                  TextSpan(
+                                    text: localizations.notRegisteredRes,
                                   ),
                                   WidgetSpan(
                                     child: SimpleHoverLink(
@@ -239,7 +241,7 @@ class _MailResetScreen extends State<MailResetScreen> {
                                         );
                                       },
                                       child: Text(
-                                        'aquí.',
+                                        localizations.hereRes,
                                         style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,
@@ -257,20 +259,19 @@ class _MailResetScreen extends State<MailResetScreen> {
                               text: TextSpan(
                                 style: Theme.of(context).textTheme.bodyLarge,
                                 children: [
-                                  const TextSpan(text: 'Inicio de sesión '),
+                                  TextSpan(text: localizations.loginText),
                                   WidgetSpan(
                                     child: SimpleHoverLink(
                                       onTap: () {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) =>
-                                                const LoginScreen(),
+                                            builder: (context) => const LoginScreen(),
                                           ),
                                         );
                                       },
                                       child: Text(
-                                        'aquí.',
+                                        localizations.hereRes,
                                         style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: FontWeight.bold,

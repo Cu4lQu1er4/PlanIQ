@@ -41,6 +41,8 @@ class _SettingsTabState extends State<SettingsTab> {
       },
     );
 
+    final localizations = AppLocalizations.of(context);
+
     if (response.statusCode == 200) {
       await clearStoredToken();
       if (mounted) {
@@ -48,9 +50,9 @@ class _SettingsTabState extends State<SettingsTab> {
       }
     } else {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('Error al cerrar sesión')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(localizations.settings_logout_error)),
+        );
       }
     }
   }
@@ -60,6 +62,8 @@ class _SettingsTabState extends State<SettingsTab> {
     final themeProvider = Provider.of<ThemeProvider>(context);
     final localeProvider = Provider.of<LocaleProvider>(context, listen: true);
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: colors.surface,
       body: ListView(
@@ -68,7 +72,7 @@ class _SettingsTabState extends State<SettingsTab> {
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: Text(
-              "Ajustes",
+              localizations.settings_title,
               style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
@@ -112,7 +116,7 @@ class _SettingsTabState extends State<SettingsTab> {
           ListTile(
             leading: Icon(Icons.light_mode, color: colors.tertiary),
             title: Text(
-              'Modo claro',
+              localizations.settings_light_mode,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             trailing: Switch(
@@ -126,7 +130,7 @@ class _SettingsTabState extends State<SettingsTab> {
           ListTile(
             leading: Icon(Icons.person, color: colors.tertiary),
             title: Text(
-              'Datos del Usuario',
+              localizations.settings_user_data,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             onTap: () {
@@ -142,7 +146,7 @@ class _SettingsTabState extends State<SettingsTab> {
           ListTile(
             leading: Icon(Icons.agriculture, color: colors.tertiary),
             title: Text(
-              'Datos de la Finca',
+              localizations.settings_farm_data,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             onTap: () {
@@ -158,7 +162,7 @@ class _SettingsTabState extends State<SettingsTab> {
           ListTile(
             leading: Icon(Icons.lock, color: colors.tertiary),
             title: Text(
-              'Autenticación',
+              localizations.settings_auth,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             onTap: () {
@@ -167,7 +171,7 @@ class _SettingsTabState extends State<SettingsTab> {
                 builder: (context) => AlertDialog(
                   backgroundColor: colors.surface,
                   title: Text(
-                    'Opciones de Autenticación',
+                    localizations.settings_auth_options,
                     style: TextStyle(color: colors.tertiary),
                   ),
                   content: Column(
@@ -191,7 +195,7 @@ class _SettingsTabState extends State<SettingsTab> {
                           );
                         },
                         child: Text(
-                          'Cambiar Contraseña',
+                          localizations.settings_change_password,
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),
                       ),
@@ -213,9 +217,9 @@ class _SettingsTabState extends State<SettingsTab> {
                             ),
                           );
                         },
-                        child: const Text(
-                          'Cerrar Sesión',
-                          style: TextStyle(
+                        child: Text(
+                          localizations.settings_logout,
+                          style: const TextStyle(
                             color: Color.fromARGB(255, 191, 37, 37),
                           ),
                         ),
@@ -226,7 +230,7 @@ class _SettingsTabState extends State<SettingsTab> {
                     TextButton(
                       onPressed: () => Navigator.pop(context),
                       child: Text(
-                        'Cancelar',
+                        localizations.settings_cancel,
                         style: TextStyle(color: colors.primary),
                       ),
                     ),
@@ -240,6 +244,7 @@ class _SettingsTabState extends State<SettingsTab> {
     );
   }
 }
+
 
 // Clases EditarDatosUsuario (sin cambios, mantiene el código original)
 class EditarDatosUsuario extends StatefulWidget {
@@ -274,6 +279,8 @@ class _EditarDatosUsuarioState extends State<EditarDatosUsuario> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: AppBar(
@@ -284,7 +291,7 @@ class _EditarDatosUsuarioState extends State<EditarDatosUsuario> {
           tooltip: '',
         ),
         title: Text(
-          'Editar Datos del usuario',
+          localizations.user_edit_title,
           style: TextStyle(color: colors.tertiary),
         ),
       ),
@@ -294,34 +301,42 @@ class _EditarDatosUsuarioState extends State<EditarDatosUsuario> {
           key: _formKey,
           child: ListView(
             children: [
-              _buildTextField(nombresController, 'Nombres', icon: Icons.person),
+              _buildTextField(
+                nombresController,
+                localizations.user_first_name,
+                icon: Icons.person,
+              ),
               const SizedBox(height: 12),
               _buildTextField(
                 apellidosController,
-                'Apellidos',
+                localizations.user_last_name,
                 icon: Icons.person_outline,
               ),
               const SizedBox(height: 12),
               _buildTextField(
                 telefonoController,
-                'Teléfono de contacto',
+                localizations.user_phone,
                 icon: Icons.phone,
                 keyboardType: TextInputType.phone,
               ),
               const SizedBox(height: 12),
               _buildTextField(
                 correoController,
-                'Correo Electrónico',
+                localizations.user_email,
                 icon: Icons.email,
                 keyboardType: TextInputType.emailAddress,
                 isEmail: true,
               ),
               const SizedBox(height: 12),
-              _buildTextField(rolController, 'Rol', icon: Icons.badge),
+              _buildTextField(
+                rolController,
+                localizations.user_role,
+                icon: Icons.badge,
+              ),
               const SizedBox(height: 12),
               _buildTextField(
                 direccionController,
-                'Dirección',
+                localizations.user_address,
                 icon: Icons.home,
               ),
               const SizedBox(height: 24),
@@ -331,7 +346,7 @@ class _EditarDatosUsuarioState extends State<EditarDatosUsuario> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          'Datos guardados correctamente',
+                          localizations.user_save_success,
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),
                         backgroundColor: colors.surface,
@@ -343,7 +358,7 @@ class _EditarDatosUsuarioState extends State<EditarDatosUsuario> {
                   backgroundColor: colors.primary,
                 ),
                 child: Text(
-                  'Guardar',
+                  localizations.user_save,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ),
@@ -363,6 +378,7 @@ class _EditarDatosUsuarioState extends State<EditarDatosUsuario> {
     bool isEmail = false,
   }) {
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
     bool isHovered = false;
     return StatefulBuilder(
       builder: (context, setState) {
@@ -390,10 +406,11 @@ class _EditarDatosUsuarioState extends State<EditarDatosUsuario> {
             ),
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Por favor ingresa ${label.toLowerCase()}';
+                // Llama directo a la función de localización con el parámetro
+                return localizations.user_field_required(label.toLowerCase());
               }
               if (isEmail && !RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
-                return 'Por favor ingresa un correo válido';
+                return localizations.user_email_invalid;
               }
               return null;
             },
@@ -494,12 +511,14 @@ class _EditarDatosFincaState extends State<EditarDatosFinca> {
     );
 
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
+
     if (response.statusCode == 200 || response.statusCode == 201) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Datos de la finca guardados',
+              localizations.farm_save_success,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             backgroundColor: colors.surface,
@@ -510,7 +529,7 @@ class _EditarDatosFincaState extends State<EditarDatosFinca> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Error al guardar los datos de la finca'),
+            content: Text(localizations.farm_save_error),
             backgroundColor: colors.error,
           ),
         );
@@ -521,6 +540,8 @@ class _EditarDatosFincaState extends State<EditarDatosFinca> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: colors.surface,
       appBar: AppBar(
@@ -531,7 +552,7 @@ class _EditarDatosFincaState extends State<EditarDatosFinca> {
           tooltip: '',
         ),
         title: Text(
-          'Editar Datos de la Finca',
+          localizations.farm_edit_title,
           style: Theme.of(context).textTheme.titleLarge,
         ),
       ),
@@ -545,19 +566,19 @@ class _EditarDatosFincaState extends State<EditarDatosFinca> {
                   children: [
                     _buildTextField(
                       nombreFincaController,
-                      'Nombre de la finca o predio',
+                      localizations.farm_name,
                       icon: Icons.landscape,
                     ),
                     const SizedBox(height: 12),
                     _buildTextField(
                       direccionFincaController,
-                      'Dirección de la finca o predio',
+                      localizations.farm_address,
                       icon: Icons.location_on,
                     ),
                     const SizedBox(height: 12),
                     _buildTextField(
                       presentacionController,
-                      'Información o presentación',
+                      localizations.farm_info,
                       icon: Icons.info_outline,
                     ),
                     const SizedBox(height: 24),
@@ -567,7 +588,7 @@ class _EditarDatosFincaState extends State<EditarDatosFinca> {
                         backgroundColor: colors.primary,
                       ),
                       child: Text(
-                        'Guardar',
+                        localizations.farm_save,
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ),
@@ -585,6 +606,7 @@ class _EditarDatosFincaState extends State<EditarDatosFinca> {
     String? hintText,
   }) {
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
     return TextFormField(
       controller: controller,
       style: TextStyle(color: colors.tertiary),
@@ -605,7 +627,7 @@ class _EditarDatosFincaState extends State<EditarDatosFinca> {
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return 'Por favor ingresa ${label.toLowerCase()}';
+          return localizations.farm_field_required(label.toLowerCase());
         }
         return null;
       },

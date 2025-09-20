@@ -146,5 +146,33 @@
   "description": "Tus cultivos siempre saludables con nuestro sistema de riego inteligente.",
   "startButton": "Comenzar",
   "notRegistered": "Si no te has inscrito registrate ",
-  "here": "aquí."
+  "here": "aquí.",
+
+  "resetPasswordTitle": "Restablecer contraseña",
+  "emailLabelRes": "Correo electrónico",
+  "emailRequired": "Por favor ingresa tu correo",
+  "emailInvalid": "Correo inválido",
+  "sendEmail": "Enviar Correo",
+  "resetError": "Error enviando correo, intenta de nuevo",
+  "notRegisteredRes": "Si no te has inscrito regístrate ",
+  "hereRes": "aquí.",
+  "loginText": "Inicio de sesión ",
+
+  "resetPasswordTitlePas": "Restablecer contraseña",
+  "passwordLabelPas": "Contraseña",
+  "confirmPasswordLabelPas": "Confirmación contraseña",
+  "passwordEmptyError": "Por favor ingresa tu contraseña",
+  "passwordTooShortError": "Mínimo 6 caracteres",
+  "confirmPasswordEmptyError": "Por favor ingresa de nuevo tu contraseña",
+  "resetButton": "Restablecer",
+  "notRegisteredPas": "Si no te has registrado ",
+  "loginTextPas": "Inicio de sesión ",
+  "herePas": "aquí.",
+
+  "menuProfile": "Perfil",
+  "menuIrrigations": "Riegos",
+  "menuStats": "Estadísticas",
+  "menuSystem": "Sistema",
+  "menuSettings": "Ajustes",
+  "menuTooltip": "Abrir menú"
 }

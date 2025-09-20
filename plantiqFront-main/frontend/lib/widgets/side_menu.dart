@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:plantiq/generated/l10n.dart';
 
 class HoverMenuItem extends StatefulWidget {
   final IconData icon;
@@ -39,8 +40,9 @@ class _HoverMenuItemState extends State<HoverMenuItem> {
               Icon(widget.icon, color: colors.tertiary, size: 40),
               const SizedBox(height: 1),
               Text(
-                widget.label, 
-                style: TextStyle(color: colors.tertiary, fontSize: 12)),
+                widget.label,
+                style: TextStyle(color: colors.tertiary, fontSize: 12),
+              ),
             ],
           ),
         ),
@@ -58,6 +60,7 @@ class SideMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth >= 600) {
@@ -70,31 +73,31 @@ class SideMenu extends StatelessWidget {
               children: [
                 HoverMenuItem(
                   icon: Icons.person,
-                  label: 'Perfil',
+                  label: localizations.menuProfile,
                   onTap: () => onItemSelected(0),
                 ),
                 const SizedBox(height: 220),
                 HoverMenuItem(
                   icon: Icons.eco,
-                  label: 'Riegos',
+                  label: localizations.menuIrrigations,
                   onTap: () => onItemSelected(1),
                 ),
                 const SizedBox(height: 20),
                 HoverMenuItem(
                   icon: Icons.equalizer,
-                  label: 'Estadísticas',
+                  label: localizations.menuStats,
                   onTap: () => onItemSelected(2),
                 ),
                 const SizedBox(height: 20),
                 HoverMenuItem(
                   icon: Icons.apps,
-                  label: 'Sistema',
+                  label: localizations.menuSystem,
                   onTap: () => onItemSelected(3),
                 ),
                 const Spacer(),
                 HoverMenuItem(
                   icon: Icons.settings,
-                  label: 'Ajustes',
+                  label: localizations.menuSettings,
                   onTap: () => onItemSelected(4),
                 ),
               ],
@@ -111,7 +114,7 @@ class SideMenu extends StatelessWidget {
                   scaffoldKey!.currentState!.openDrawer();
                 }
               },
-              tooltip: 'Abrir menú',
+              tooltip: localizations.menuTooltip,
             ),
           );
         }

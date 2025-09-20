@@ -66,6 +66,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeLanguagePrompt": MessageLookupByLibrary.simpleMessage(
       "Switch language ",
     ),
+    "confirmPasswordEmptyError": MessageLookupByLibrary.simpleMessage(
+      "Please re-enter your password",
+    ),
     "confirmPasswordErrorEmpty": MessageLookupByLibrary.simpleMessage(
       "Please confirm your password",
     ),
@@ -74,6 +77,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirmPasswordLabel": MessageLookupByLibrary.simpleMessage(
       "Confirm your password",
+    ),
+    "confirmPasswordLabelPas": MessageLookupByLibrary.simpleMessage(
+      "Confirm password",
     ),
     "confirmarEliminar": MessageLookupByLibrary.simpleMessage(
       "Confirm deletion",
@@ -97,8 +103,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "emailErrorInvalidRe": MessageLookupByLibrary.simpleMessage(
       "Invalid email",
     ),
+    "emailInvalid": MessageLookupByLibrary.simpleMessage("Invalid email"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Email"),
     "emailLabelRe": MessageLookupByLibrary.simpleMessage("Email"),
+    "emailLabelRes": MessageLookupByLibrary.simpleMessage("Email"),
+    "emailRequired": MessageLookupByLibrary.simpleMessage(
+      "Please enter your email",
+    ),
     "errorConnection": MessageLookupByLibrary.simpleMessage(
       "Connection error with server.",
     ),
@@ -143,6 +154,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "guardar": MessageLookupByLibrary.simpleMessage("Save"),
     "guardarCambios": MessageLookupByLibrary.simpleMessage("Save changes"),
     "here": MessageLookupByLibrary.simpleMessage("here."),
+    "herePas": MessageLookupByLibrary.simpleMessage("here."),
+    "hereRes": MessageLookupByLibrary.simpleMessage("here."),
     "horaInicio": m8,
     "humidity": MessageLookupByLibrary.simpleMessage("Humidity"),
     "inicioRiego": MessageLookupByLibrary.simpleMessage("Start (HH:mm:ss)"),
@@ -186,7 +199,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "loginButton": MessageLookupByLibrary.simpleMessage("Login"),
     "loginHere": MessageLookupByLibrary.simpleMessage("here."),
+    "loginText": MessageLookupByLibrary.simpleMessage("Login "),
+    "loginTextPas": MessageLookupByLibrary.simpleMessage("Login "),
     "loginTitle": MessageLookupByLibrary.simpleMessage("Login"),
+    "menuIrrigations": MessageLookupByLibrary.simpleMessage("Irrigations"),
+    "menuProfile": MessageLookupByLibrary.simpleMessage("Profile"),
+    "menuSettings": MessageLookupByLibrary.simpleMessage("Settings"),
+    "menuStats": MessageLookupByLibrary.simpleMessage("Statistics"),
+    "menuSystem": MessageLookupByLibrary.simpleMessage("System"),
+    "menuTooltip": MessageLookupByLibrary.simpleMessage("Open menu"),
     "msgCamposObligatorios": MessageLookupByLibrary.simpleMessage(
       "Please complete all required fields",
     ),
@@ -215,7 +236,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "notRegistered": MessageLookupByLibrary.simpleMessage(
       "If you haven\'t registered yet, sign up ",
     ),
+    "notRegisteredPas": MessageLookupByLibrary.simpleMessage(
+      "If you haven\'t registered yet ",
+    ),
+    "notRegisteredRes": MessageLookupByLibrary.simpleMessage(
+      "If you haven\'t registered yet, sign up ",
+    ),
     "nuevoRiego": m12,
+    "passwordEmptyError": MessageLookupByLibrary.simpleMessage(
+      "Please enter your password",
+    ),
     "passwordErrorEmpty": MessageLookupByLibrary.simpleMessage(
       "Please enter your password",
     ),
@@ -229,7 +259,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Minimum 6 characters",
     ),
     "passwordLabel": MessageLookupByLibrary.simpleMessage("Password"),
+    "passwordLabelPas": MessageLookupByLibrary.simpleMessage("Password"),
     "passwordLabelRe": MessageLookupByLibrary.simpleMessage("Password"),
+    "passwordTooShortError": MessageLookupByLibrary.simpleMessage(
+      "Minimum 6 characters",
+    ),
     "ph": MessageLookupByLibrary.simpleMessage("pH"),
     "phoneErrorEmpty": MessageLookupByLibrary.simpleMessage(
       "Please enter a contact phone number",
@@ -251,6 +285,16 @@ class MessageLookup extends MessageLookupByLibrary {
       "If you haven\'t registered yet ",
     ),
     "registerTitle": MessageLookupByLibrary.simpleMessage("User Registration"),
+    "resetButton": MessageLookupByLibrary.simpleMessage("Reset"),
+    "resetError": MessageLookupByLibrary.simpleMessage(
+      "Error sending email, please try again",
+    ),
+    "resetPasswordTitle": MessageLookupByLibrary.simpleMessage(
+      "Reset Password",
+    ),
+    "resetPasswordTitlePas": MessageLookupByLibrary.simpleMessage(
+      "Reset password",
+    ),
     "riegoALas": m13,
     "riegoActualizado": MessageLookupByLibrary.simpleMessage(
       "Irrigation updated",
@@ -265,6 +309,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectPlotInstruction": MessageLookupByLibrary.simpleMessage(
       "Select a plot to see its charts",
     ),
+    "sendEmail": MessageLookupByLibrary.simpleMessage("Send Email"),
     "settings_auth": MessageLookupByLibrary.simpleMessage("Authentication"),
     "settings_auth_options": MessageLookupByLibrary.simpleMessage(
       "Authentication Options",

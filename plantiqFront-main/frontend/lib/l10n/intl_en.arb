@@ -146,5 +146,33 @@
   "description": "Keep your crops always healthy with our smart irrigation system.",
   "startButton": "Start",
   "notRegistered": "If you haven't registered yet, sign up ",
-  "here": "here."
+  "here": "here.",
+
+    "resetPasswordTitle": "Reset Password",
+  "emailLabelRes": "Email",
+  "emailRequired": "Please enter your email",
+  "emailInvalid": "Invalid email",
+  "sendEmail": "Send Email",
+  "resetError": "Error sending email, please try again",
+  "notRegisteredRes": "If you haven't registered yet, sign up ",
+  "hereRes": "here.",
+  "loginText": "Login ",
+
+  "resetPasswordTitlePas": "Reset password",
+  "passwordLabelPas": "Password",
+  "confirmPasswordLabelPas": "Confirm password",
+  "passwordEmptyError": "Please enter your password",
+  "passwordTooShortError": "Minimum 6 characters",
+  "confirmPasswordEmptyError": "Please re-enter your password",
+  "resetButton": "Reset",
+  "notRegisteredPas": "If you haven't registered yet ",
+  "loginTextPas": "Login ",
+  "herePas": "here.",
+
+  "menuProfile": "Profile",
+  "menuIrrigations": "Irrigations",
+  "menuStats": "Statistics",
+  "menuSystem": "System",
+  "menuSettings": "Settings",
+  "menuTooltip": "Open menu"
 }

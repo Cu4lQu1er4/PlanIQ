@@ -1283,6 +1283,196 @@ class AppLocalizations {
   String get here {
     return Intl.message('here.', name: 'here', desc: '', args: []);
   }
+
+  /// `Reset Password`
+  String get resetPasswordTitle {
+    return Intl.message(
+      'Reset Password',
+      name: 'resetPasswordTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email`
+  String get emailLabelRes {
+    return Intl.message('Email', name: 'emailLabelRes', desc: '', args: []);
+  }
+
+  /// `Please enter your email`
+  String get emailRequired {
+    return Intl.message(
+      'Please enter your email',
+      name: 'emailRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid email`
+  String get emailInvalid {
+    return Intl.message(
+      'Invalid email',
+      name: 'emailInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send Email`
+  String get sendEmail {
+    return Intl.message('Send Email', name: 'sendEmail', desc: '', args: []);
+  }
+
+  /// `Error sending email, please try again`
+  String get resetError {
+    return Intl.message(
+      'Error sending email, please try again',
+      name: 'resetError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `If you haven't registered yet, sign up `
+  String get notRegisteredRes {
+    return Intl.message(
+      'If you haven\'t registered yet, sign up ',
+      name: 'notRegisteredRes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `here.`
+  String get hereRes {
+    return Intl.message('here.', name: 'hereRes', desc: '', args: []);
+  }
+
+  /// `Login `
+  String get loginText {
+    return Intl.message('Login ', name: 'loginText', desc: '', args: []);
+  }
+
+  /// `Reset password`
+  String get resetPasswordTitlePas {
+    return Intl.message(
+      'Reset password',
+      name: 'resetPasswordTitlePas',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password`
+  String get passwordLabelPas {
+    return Intl.message(
+      'Password',
+      name: 'passwordLabelPas',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm password`
+  String get confirmPasswordLabelPas {
+    return Intl.message(
+      'Confirm password',
+      name: 'confirmPasswordLabelPas',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your password`
+  String get passwordEmptyError {
+    return Intl.message(
+      'Please enter your password',
+      name: 'passwordEmptyError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Minimum 6 characters`
+  String get passwordTooShortError {
+    return Intl.message(
+      'Minimum 6 characters',
+      name: 'passwordTooShortError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please re-enter your password`
+  String get confirmPasswordEmptyError {
+    return Intl.message(
+      'Please re-enter your password',
+      name: 'confirmPasswordEmptyError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset`
+  String get resetButton {
+    return Intl.message('Reset', name: 'resetButton', desc: '', args: []);
+  }
+
+  /// `If you haven't registered yet `
+  String get notRegisteredPas {
+    return Intl.message(
+      'If you haven\'t registered yet ',
+      name: 'notRegisteredPas',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Login `
+  String get loginTextPas {
+    return Intl.message('Login ', name: 'loginTextPas', desc: '', args: []);
+  }
+
+  /// `here.`
+  String get herePas {
+    return Intl.message('here.', name: 'herePas', desc: '', args: []);
+  }
+
+  /// `Profile`
+  String get menuProfile {
+    return Intl.message('Profile', name: 'menuProfile', desc: '', args: []);
+  }
+
+  /// `Irrigations`
+  String get menuIrrigations {
+    return Intl.message(
+      'Irrigations',
+      name: 'menuIrrigations',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Statistics`
+  String get menuStats {
+    return Intl.message('Statistics', name: 'menuStats', desc: '', args: []);
+  }
+
+  /// `System`
+  String get menuSystem {
+    return Intl.message('System', name: 'menuSystem', desc: '', args: []);
+  }
+
+  /// `Settings`
+  String get menuSettings {
+    return Intl.message('Settings', name: 'menuSettings', desc: '', args: []);
+  }
+
+  /// `Open menu`
+  String get menuTooltip {
+    return Intl.message('Open menu', name: 'menuTooltip', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

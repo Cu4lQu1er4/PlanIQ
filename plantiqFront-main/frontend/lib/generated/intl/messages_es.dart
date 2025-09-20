@@ -66,6 +66,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "changeLanguagePrompt": MessageLookupByLibrary.simpleMessage(
       "Cambiar idioma ",
     ),
+    "confirmPasswordEmptyError": MessageLookupByLibrary.simpleMessage(
+      "Por favor ingresa de nuevo tu contraseña",
+    ),
     "confirmPasswordErrorEmpty": MessageLookupByLibrary.simpleMessage(
       "Por favor confirma la contraseña",
     ),
@@ -74,6 +77,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirmPasswordLabel": MessageLookupByLibrary.simpleMessage(
       "Confirma tu contraseña",
+    ),
+    "confirmPasswordLabelPas": MessageLookupByLibrary.simpleMessage(
+      "Confirmación contraseña",
     ),
     "confirmarEliminar": MessageLookupByLibrary.simpleMessage(
       "Confirmar eliminación",
@@ -99,8 +105,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "emailErrorInvalidRe": MessageLookupByLibrary.simpleMessage(
       "Correo inválido",
     ),
+    "emailInvalid": MessageLookupByLibrary.simpleMessage("Correo inválido"),
     "emailLabel": MessageLookupByLibrary.simpleMessage("Correo electrónico"),
     "emailLabelRe": MessageLookupByLibrary.simpleMessage("Correo electrónico"),
+    "emailLabelRes": MessageLookupByLibrary.simpleMessage("Correo electrónico"),
+    "emailRequired": MessageLookupByLibrary.simpleMessage(
+      "Por favor ingresa tu correo",
+    ),
     "errorConnection": MessageLookupByLibrary.simpleMessage(
       "Error de conexión con el servidor.",
     ),
@@ -153,6 +164,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "guardar": MessageLookupByLibrary.simpleMessage("Guardar"),
     "guardarCambios": MessageLookupByLibrary.simpleMessage("Guardar cambios"),
     "here": MessageLookupByLibrary.simpleMessage("aquí."),
+    "herePas": MessageLookupByLibrary.simpleMessage("aquí."),
+    "hereRes": MessageLookupByLibrary.simpleMessage("aquí."),
     "horaInicio": m8,
     "humidity": MessageLookupByLibrary.simpleMessage("Humedad"),
     "inicioRiego": MessageLookupByLibrary.simpleMessage("Inicio (HH:mm:ss)"),
@@ -200,7 +213,15 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "loginButton": MessageLookupByLibrary.simpleMessage("Iniciar sesión"),
     "loginHere": MessageLookupByLibrary.simpleMessage("aquí."),
+    "loginText": MessageLookupByLibrary.simpleMessage("Inicio de sesión "),
+    "loginTextPas": MessageLookupByLibrary.simpleMessage("Inicio de sesión "),
     "loginTitle": MessageLookupByLibrary.simpleMessage("Inicio de sesión"),
+    "menuIrrigations": MessageLookupByLibrary.simpleMessage("Riegos"),
+    "menuProfile": MessageLookupByLibrary.simpleMessage("Perfil"),
+    "menuSettings": MessageLookupByLibrary.simpleMessage("Ajustes"),
+    "menuStats": MessageLookupByLibrary.simpleMessage("Estadísticas"),
+    "menuSystem": MessageLookupByLibrary.simpleMessage("Sistema"),
+    "menuTooltip": MessageLookupByLibrary.simpleMessage("Abrir menú"),
     "msgCamposObligatorios": MessageLookupByLibrary.simpleMessage(
       "Por favor completa todos los campos obligatorios",
     ),
@@ -239,7 +260,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "notRegistered": MessageLookupByLibrary.simpleMessage(
       "Si no te has inscrito registrate ",
     ),
+    "notRegisteredPas": MessageLookupByLibrary.simpleMessage(
+      "Si no te has registrado ",
+    ),
+    "notRegisteredRes": MessageLookupByLibrary.simpleMessage(
+      "Si no te has inscrito regístrate ",
+    ),
     "nuevoRiego": m12,
+    "passwordEmptyError": MessageLookupByLibrary.simpleMessage(
+      "Por favor ingresa tu contraseña",
+    ),
     "passwordErrorEmpty": MessageLookupByLibrary.simpleMessage(
       "Por favor ingresa tu contraseña",
     ),
@@ -253,7 +283,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Mínimo 6 caracteres",
     ),
     "passwordLabel": MessageLookupByLibrary.simpleMessage("Contraseña"),
+    "passwordLabelPas": MessageLookupByLibrary.simpleMessage("Contraseña"),
     "passwordLabelRe": MessageLookupByLibrary.simpleMessage("Contraseña"),
+    "passwordTooShortError": MessageLookupByLibrary.simpleMessage(
+      "Mínimo 6 caracteres",
+    ),
     "ph": MessageLookupByLibrary.simpleMessage("pH"),
     "phoneErrorEmpty": MessageLookupByLibrary.simpleMessage(
       "Por favor ingresa un teléfono de contacto",
@@ -277,6 +311,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "registerTitle": MessageLookupByLibrary.simpleMessage(
       "Registro de usuario",
     ),
+    "resetButton": MessageLookupByLibrary.simpleMessage("Restablecer"),
+    "resetError": MessageLookupByLibrary.simpleMessage(
+      "Error enviando correo, intenta de nuevo",
+    ),
+    "resetPasswordTitle": MessageLookupByLibrary.simpleMessage(
+      "Restablecer contraseña",
+    ),
+    "resetPasswordTitlePas": MessageLookupByLibrary.simpleMessage(
+      "Restablecer contraseña",
+    ),
     "riegoALas": m13,
     "riegoActualizado": MessageLookupByLibrary.simpleMessage(
       "Riego actualizado",
@@ -291,6 +335,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectPlotInstruction": MessageLookupByLibrary.simpleMessage(
       "Selecciona un lote para ver sus gráficas",
     ),
+    "sendEmail": MessageLookupByLibrary.simpleMessage("Enviar Correo"),
     "settings_auth": MessageLookupByLibrary.simpleMessage("Autenticación"),
     "settings_auth_options": MessageLookupByLibrary.simpleMessage(
       "Opciones de Autenticación",

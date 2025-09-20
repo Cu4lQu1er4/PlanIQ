@@ -1,5 +1,3 @@
-// lib/screens/auth/login_screen.dart
-
 import 'package:flutter/material.dart';
 import 'register_screen.dart';
 import 'package:plantiq/main.dart';
@@ -7,6 +5,7 @@ import '../dashboard/dashboard_screen.dart';
 import '../auth/login_screen.dart';
 
 import 'package:plantiq/widgets/theme_logo.dart';
+import 'package:plantiq/generated/l10n.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   const ResetPasswordScreen({super.key});
@@ -18,16 +17,14 @@ class ResetPasswordScreen extends StatefulWidget {
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmpasswordController = TextEditingController();
+  final TextEditingController _confirmpasswordController =
+      TextEditingController();
 
   void _submitForm() {
-    if (_formKey.currentState!.validate()){
-    
+    if (_formKey.currentState!.validate()) {
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => const DashboardScreen(),
-        ),
+        MaterialPageRoute(builder: (context) => const DashboardScreen()),
       );
     }
   }
@@ -35,6 +32,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final localizations = AppLocalizations.of(context);
+
     return Scaffold(
       backgroundColor: colors.surface,
       body: SafeArea(
@@ -55,17 +54,19 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   GestureDetector(
                     onTap: () {
                       Navigator.push(
-                        context, 
-                        MaterialPageRoute(builder: (context) => const PaginaInicio()),
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const PaginaInicio(),
+                        ),
                       );
                     },
-                    child: ThemedLogo(width: 400,),
+                    child: ThemedLogo(width: 400),
                   ),
-                  
+
                   const SizedBox(height: 25),
 
                   Text(
-                    'Restablecer contraseña',
+                    localizations.resetPasswordTitlePas,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
 
@@ -81,46 +82,50 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           controller: _passwordController,
                           obscureText: true,
                           decoration: InputDecoration(
-                            labelText: 'Contraseña',
+                            labelText: localizations.passwordLabelPas,
                             prefixIcon: Icon(Icons.password),
                           ),
                           validator: (value) {
-                            if (value == null || value.isEmpty ) {
-                              return 'Por favor ingresa tu contraseña';
+                            if (value == null || value.isEmpty) {
+                              return localizations.passwordEmptyError;
                             }
                             if (value.length < 6) {
-                              return 'Minimo 6 caracteres';
+                              return localizations.passwordTooShortError;
                             }
                             return null;
                           },
                         ),
 
                         const SizedBox(height: 40),
-                        
+
                         TextFormField(
                           controller: _confirmpasswordController,
                           obscureText: true,
                           decoration: InputDecoration(
-                            labelText: 'Confirmación contraseña',
+                            labelText: localizations.confirmPasswordLabelPas,
                             prefixIcon: Icon(Icons.password),
                           ),
                           validator: (value) {
-                            if (value == null || value.isEmpty ) {
-                              return 'Por favor ingresa de nuevo tu contrasena';
+                            if (value == null || value.isEmpty) {
+                              return localizations.confirmPasswordEmptyError;
                             }
                             if (value.length < 6) {
-                              return 'Minimo 6 caracteres';
+                              return localizations.passwordTooShortError;
                             }
                             return null;
                           },
                         ),
+
                         const SizedBox(height: 40),
-                        //boton 
+                        //boton
                         Center(
                           child: GestureDetector(
                             onTap: _submitForm,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 35, vertical: 8),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 35,
+                                vertical: 8,
+                              ),
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(
                                   colors: [colors.primary, colors.secondary],
@@ -130,44 +135,43 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(
-                                'Restablecer',
+                                localizations.resetButton,
                                 style: Theme.of(context).textTheme.bodyMedium,
                               ),
                             ),
                           ),
                         ),
 
-                        const SizedBox(height: 20,),
+                        const SizedBox(height: 20),
                         //enlace
                         Center(
                           child: RichText(
                             text: TextSpan(
                               style: Theme.of(context).textTheme.bodyLarge,
                               children: [
-                                const TextSpan(
-                                  text: 'Si no te has registrado '
-                                ),
+                                TextSpan(text: localizations.notRegisteredPas),
                                 WidgetSpan(
                                   child: GestureDetector(
                                     onTap: () {
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) => const RegisterScreen(),
+                                          builder: (context) =>
+                                              const RegisterScreen(),
                                         ),
                                       );
                                     },
                                     child: Text(
-                                      'aquí.',
+                                      localizations.herePas,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: colors.primary,
                                       ),
                                     ),
-                                  )
-                                )
-                              ]
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
@@ -176,36 +180,35 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                             text: TextSpan(
                               style: Theme.of(context).textTheme.bodyLarge,
                               children: [
-                                const TextSpan(
-                                  text: 'Inicio de sesión '
-                                ),
+                                TextSpan(text: localizations.loginTextPas),
                                 WidgetSpan(
                                   child: GestureDetector(
                                     onTap: () {
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) => const LoginScreen(),
+                                          builder: (context) =>
+                                              const LoginScreen(),
                                         ),
                                       );
-                                    },                                    
+                                    },
                                     child: Text(
-                                      'aquí.',
+                                      localizations.herePas,
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: colors.primary,
                                       ),
                                     ),
-                                  )
-                                )
-                              ]
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
